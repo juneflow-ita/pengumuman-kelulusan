@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan SDIT Bina Insani</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 900: '#064e3b', 800: '#065f46', 700: '#047857' },
+                        gold: { 400: '#d4a843', 500: '#b8860b', 600: '#996515' }
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes confetti { 0% { transform: translateY(-100%) rotate(0deg); opacity: 1; } 100% { transform: translateY(800%) rotate(720deg); opacity: 0; } }
+        .animate-fade-up { animation: fadeUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+        .delay-3 { animation-delay: 0.6s; opacity: 0; }
+        .confetti-piece { position: fixed; top: -20px; animation: confetti 3s ease-in-out forwards; pointer-events: none; z-index: 50; }
+        .gold-gradient { background: linear-gradient(135deg, #d4a843 0%, #f5e6a3 50%, #b8860b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-glow { box-shadow: 0 0 60px rgba(212, 168, 67, 0.15), 0 25px 50px rgba(0, 0, 0, 0.15); }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full font-body">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #064e3b 0%, #065f46 40%, #047857 100%);"><!-- LOGIN PAGE -->
+   <div id="login-page" class="min-h-full flex items-center justify-center p-6">
+    <div class="w-full max-w-md">
+     <div class="text-center mb-8 animate-fade-up">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-yellow-300 to-yellow-600 flex items-center justify-center shadow-lg"><span class="text-3xl">🎓</span>
+      </div>
+      <h1 id="el-school-name" class="font-display text-2xl md:text-3xl text-white mb-2">SDIT BINA INSANI</h1>
+      <p class="text-emerald-200 text-sm">Pengumuman Kelulusan Kelas 6<br>
+       Tahun Pelajaran 2025/2026</p>
+     </div>
+     <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 card-glow animate-fade-up delay-1">
+      <h2 class="text-white font-semibold text-lg mb-1 text-center">Cek Kelulusan</h2>
+      <p class="text-emerald-200 text-sm mb-6 text-center">Masukkan NISN Anda untuk melihat hasil</p>
+      <div class="space-y-4">
+       <div><label for="nisn-input" class="text-emerald-100 text-sm font-medium mb-2 block">NISN (Nomor Induk Siswa Nasional)</label> <input id="nisn-input" type="text" placeholder="Contoh: 0148111579" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-emerald-300/50 focus:outline-none focus:ring-2 focus:ring-yellow-400/50 focus:border-yellow-400/50 transition">
+       </div>
+       <p id="error-msg" class="text-red-300 text-sm hidden"></p><button id="check-btn" onclick="checkNISN()" class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-yellow-600 text-emerald-900 font-bold text-lg hover:from-yellow-300 hover:to-yellow-500 transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg"> <span class="flex items-center justify-center gap-2"><i data-lucide="search" style="width:20px;height:20px;"></i> Cek Kelulusan</span> </button>
+      </div>
+     </div>
+     <p class="text-center text-emerald-300/60 text-xs mt-6 animate-fade-up delay-2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+    </div>
+   </div><!-- RESULT PAGE -->
+   <div id="result-page" class="min-h-full flex items-center justify-center p-6 hidden">
+    <div class="w-full max-w-lg text-center">
+     <div class="animate-fade-up">
+      <div class="text-6xl mb-4">
+       🎉
+      </div>
+      <h1 class="font-display text-3xl md:text-4xl text-white mb-2">SELAMAT!</h1>
+      <p class="gold-gradient font-display text-2xl md:text-3xl font-bold mb-6">ANDA DINYATAKAN LULUS</p>
+     </div>
+     <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 card-glow animate-fade-up delay-1 mb-6">
+      <div class="space-y-3 text-left">
+       <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-emerald-200 text-sm">Nama</span> <span id="res-name" class="text-white font-semibold text-sm text-right"></span>
+       </div>
+       <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-emerald-200 text-sm">NISN</span> <span id="res-nisn" class="text-white font-semibold text-sm"></span>
+       </div>
+       <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-emerald-200 text-sm">NIS</span> <span id="res-nis" class="text-white font-semibold text-sm"></span>
+       </div>
+       <div class="flex justify-between"><span class="text-emerald-200 text-sm">Status</span> <span class="text-yellow-400 font-bold text-sm">✅ LULUS</span>
+       </div>
+      </div>
+     </div><!-- Pesan Kepala Sekolah -->
+     <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 animate-fade-up delay-2 mb-6 border border-yellow-400/20">
+      <h3 class="text-yellow-400 font-semibold mb-3 flex items-center justify-center gap-2"><i data-lucide="message-circle" style="width:18px;height:18px;"></i> Pesan Kepala Sekolah</h3>
+      <p id="el-principal-message" class="text-emerald-100 text-sm leading-relaxed italic">"Alhamdulillah, segala puji bagi Allah SWT. Selamat atas kelulusan kalian. Jadikan ilmu yang kalian peroleh sebagai bekal untuk terus menebar kebaikan. Ingatlah, bahwa kesuksesan sejati adalah ketika ilmu membawa kalian lebih dekat kepada Allah. Teruslah belajar, berakhlak mulia, dan jadilah generasi yang membanggakan agama, bangsa, dan orang tua. Barakallahu fiikum."</p>
+      <p class="text-emerald-300/60 text-xs mt-3">— AGUS SUPANTO S.Pd,. Gr. </p>
+     </div><button onclick="goBack()" class="px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-medium hover:bg-white/20 transition animate-fade-up delay-3"> <span class="flex items-center gap-2"><i data-lucide="arrow-left" style="width:18px;height:18px;"></i> Kembali</span> </button>
+    </div>
+   </div>
+  </div>
+  <div id="confetti-container"></div>
+  <script>
+        const students = [
+            { nisn: "3130203561", nis: "202140054", name: "Abid Aqila Pranaja" },
+            { nisn: "0148111579", nis: "202140055", name: "Aghniya Mumtaza" },
+            { nisn: "0133305990", nis: "202140056", name: "Alya Hafizhah Rahmadina" },
+            { nisn: "0132049835", nis: "202140057", name: "Arganta Viozarma Ramadhan" },
+            { nisn: "0137982637", nis: "202140058", name: "AVEIRO HUMAM ADHA" },
+            { nisn: "3144168333", nis: "202140059", name: "AVRIENZHA DIANDRA ADLLA" },
+            { nisn: "0142737711", nis: "202140062", name: "CHAIRUN NISSA" },
+            { nisn: "0138883866", nis: "202140060", name: "Dasha Qalbu Sulaim" },
+            { nisn: "0132375197", nis: "212240116", name: "DZAKI AUFAR DARMAWAN" },
+            { nisn: "0139430252", nis: "202140061", name: "Ervito Albie Pradana" },
+            { nisn: "3149647458", nis: "202140063", name: "Fattah Alghifari Iskandar" },
+            { nisn: "0135607431", nis: "222340144", name: "Fauzi Farhan Wafi Efendi" },
+            { nisn: "0136843656", nis: "202140064", name: "Iffa Astila Rahma" },
+            { nisn: "0148838924", nis: "202140065", name: "Iqbal Dwy Maulana" },
+            { nisn: "0136510513", nis: "202140067", name: "LUBNA BRYUMNA" },
+            { nisn: "0145350682", nis: "202140068", name: "M. FAQIH HURAIROH" },
+            { nisn: "0134001997", nis: "202140069", name: "M. IQBAL AZZAHIR" },
+            { nisn: "0132038536", nis: "202140070", name: "MUHAMMAD ALFIAN DINATA" },
+            { nisn: "0132559505", nis: "202140071", name: "MUHAMMAD ALVIEN ISMAWAN" },
+            { nisn: "0141107537", nis: "202140072", name: "MUHAMMAD RAFFA ALFARIZI" },
+            { nisn: "0137433749", nis: "202140073", name: "MUHAMMAD REZA ABDUL HAKIM" },
+            { nisn: "0139214616", nis: "202140074", name: "NAILA AZANABILA" },
+            { nisn: "0131037326", nis: "202140075", name: "NANDA ADHYASTHA IMANSYAH" },
+            { nisn: "3133242993", nis: "202140076", name: "NOVELINA AZZAHRA" },
+            { nisn: "0141822253", nis: "202140077", name: "NURI ADILA MUTIARA ADISTA" },
+            { nisn: "0132530453", nis: "202140078", name: "REYSHA CALISTA PUTRI" },
+            { nisn: "0139621389", nis: "202140079", name: "RISA RIANTI QORIAH" },
+            { nisn: "3144497849", nis: "202140081", name: "Sultan Hasbi Ashshidiq" },
+            { nisn: "0138038862", nis: "202140082", name: "ZAFRAN FREEGO NANDA" }
+        ];
+
+        function checkNISN() {
+            const input = document.getElementById('nisn-input').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            if (!input) { errorMsg.textContent = "Mohon masukkan NISN Anda."; errorMsg.classList.remove('hidden'); return; }
+            const student = students.find(s => s.nisn === input);
+            if (!student) { errorMsg.textContent = "NISN tidak ditemukan. Periksa kembali nomor Anda."; errorMsg.classList.remove('hidden'); return; }
+            errorMsg.classList.add('hidden');
+            document.getElementById('res-name').textContent = student.name;
+            document.getElementById('res-nisn').textContent = student.nisn;
+            document.getElementById('res-nis').textContent = student.nis;
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('result-page').classList.remove('hidden');
+            launchConfetti();
+            lucide.createIcons();
+        }
+
+        function goBack() {
+            document.getElementById('result-page').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('nisn-input').value = '';
+        }
+
+        function launchConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+            const colors = ['#d4a843', '#f5e6a3', '#22c55e', '#ffffff', '#fbbf24'];
+            for (let i = 0; i < 40; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.width = (Math.random() * 10 + 5) + 'px';
+                piece.style.height = (Math.random() * 10 + 5) + 'px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                piece.style.animationDelay = Math.random() * 2 + 's';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(piece);
+            }
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+
+        document.getElementById('nisn-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkNISN(); });
+
+        // Element SDK
+        const defaultConfig = {
+            school_name: "SDIT BINA INSANI",
+            principal_message: "\"Alhamdulillah, segala puji bagi Allah SWT. Selamat atas kelulusan kalian. Jadikan ilmu yang kalian peroleh sebagai bekal untuk terus menebar kebaikan. Ingatlah, bahwa kesuksesan sejati adalah ketika ilmu membawa kalian lebih dekat kepada Allah. Teruslah belajar, berakhlak mulia, dan jadilah generasi yang membanggakan agama, bangsa, dan orang tua. Barakallahu fiikum.\"",
+            background_color: "#064e3b",
+            accent_color: "#d4a843",
+            text_color: "#ffffff",
+            font_family: "Plus Jakarta Sans",
+            font_size: 16
+        };
+
+        window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (config) => {
+                const bg = config.background_color || defaultConfig.background_color;
+                const accent = config.accent_color || defaultConfig.accent_color;
+                const text = config.text_color || defaultConfig.text_color;
+                const font = config.font_family || defaultConfig.font_family;
+                const size = config.font_size || defaultConfig.font_size;
+
+                document.getElementById('app').style.background = `linear-gradient(135deg, ${bg} 0%, ${bg}ee 40%, ${bg}cc 100%)`;
+                document.getElementById('el-school-name').textContent = config.school_name || defaultConfig.school_name;
+                document.getElementById('el-principal-message').textContent = config.principal_message || defaultConfig.principal_message;
+
+                document.body.style.fontFamily = `${font}, Plus Jakarta Sans, sans-serif`;
+                document.body.style.fontSize = size + 'px';
+                document.body.style.color = text;
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                    { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+                    { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } }
+                ],
+                borderables: [],
+                fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+                fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["school_name", config.school_name || defaultConfig.school_name],
+                ["principal_message", config.principal_message || defaultConfig.principal_message]
+            ])
+        });
+
+        lucide.createIcons();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0532c16b88c4880',t:'MTc4MDM2ODg1Mw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
